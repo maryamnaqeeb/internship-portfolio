@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexe-Agent Internship | Maryam Naqeeb</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060610;
+  --bg2: #0d0d1a;
+  --surface: #111122;
+  --surface2: #181830;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --teal: #00e5c3;
+  --teal2: #00b89a;
+  --purple: #8b6fff;
+  --pink: #ff5fa0;
+  --text: #eeeeff;
+  --muted: #6e6e99;
+  --muted2: #9898bb;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--teal2);border-radius:2px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;
+  background:rgba(6,6,16,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Space Mono',monospace;
+  font-size:.85rem;font-weight:700;
+  color:var(--teal);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 8px var(--teal);
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{
+  font-size:.72rem;color:var(--muted);
+  text-decoration:none;letter-spacing:.12em;
+  text-transform:uppercase;transition:color .2s;
+}
+.nav-links a:hover{color:var(--teal);}
+.nav-badge{
+  font-family:'Space Mono',monospace;font-size:.65rem;
+  padding:4px 10px;border:1px solid var(--teal2);
+  color:var(--teal);border-radius:2px;letter-spacing:.1em;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding:110px 2.5rem 5rem;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,195,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,195,.04) 1px,transparent 1px);
+  background-size:70px 70px;
+}
+.hero-glow1{
+  position:absolute;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(0,229,195,.08) 0%,transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(139,111,255,.07) 0%,transparent 70%);
+  bottom:0;left:-80px;pointer-events:none;
+}
+.hero-inner{
+  position:relative;
+  max-width:1000px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;
+}
+.hero-label{
+  font-family:'Space Mono',monospace;
+  font-size:.7rem;color:var(--teal);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-label::before{content:'';width:28px;height:1px;background:var(--teal);}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,5rem);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-.025em;margin-bottom:1.2rem;
+}
+.hero h1 .outline{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--teal);
+}
+.hero h1 .purple{color:var(--purple);}
+.hero-sub{
+  font-size:.95rem;color:var(--muted2);
+  line-height:1.75;max-width:480px;margin-bottom:2rem;
+}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn-teal{
+  padding:11px 26px;background:var(--teal);
+  color:#060610;border:none;font-family:'Syne',sans-serif;
+  font-size:.82rem;font-weight:700;letter-spacing:.04em;
+  cursor:pointer;text-decoration:none;border-radius:2px;
+  transition:opacity .2s,transform .15s;display:inline-block;
+}
+.btn-teal:hover{opacity:.85;transform:translateY(-2px);}
+.btn-ghost{
+  padding:11px 26px;background:transparent;
+  color:var(--text);border:1px solid var(--border2);
+  font-family:'Syne',sans-serif;font-size:.82rem;
+  font-weight:600;letter-spacing:.04em;cursor:pointer;
+  text-decoration:none;border-radius:2px;
+  transition:all .2s;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px);}
+
+/* avatar */
+.avatar-wrap{
+  flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+}
+.avatar{
+  width:160px;height:160px;border-radius:4px;
+  background:var(--surface2);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.avatar-initials{
+  font-family:'Space Mono',monospace;
+  font-size:3rem;font-weight:700;
+  color:var(--teal);
+  text-shadow:0 0 30px rgba(0,229,195,.3);
+}
+.avatar::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--purple));
+}
+.status-chip{
+  font-family:'Space Mono',monospace;font-size:.62rem;
+  padding:4px 12px;border-radius:20px;
+  background:rgba(0,229,195,.08);
+  border:1px solid rgba(0,229,195,.2);
+  color:var(--teal);letter-spacing:.1em;
+  display:flex;align-items:center;gap:6px;
+}
+.status-chip .live{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 6px var(--teal);
+  animation:blink 1.5s infinite;
+}
+
+/* stats */
+.hero-stats{
+  display:flex;gap:2rem;margin-top:2.5rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.stat-num{
+  font-family:'Space Mono',monospace;
+  font-size:1.8rem;font-weight:700;color:var(--teal);
+}
+.stat-lbl{
+  font-size:.68rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.1em;margin-top:3px;
+}
+
+/* ── SECTION WRAPPER ── */
+.sec{
+  padding:5rem 2.5rem;
+  max-width:1050px;margin:0 auto;
+}
+.sec-eye{
+  font-family:'Space Mono',monospace;font-size:.65rem;
+  color:var(--teal);letter-spacing:.22em;text-transform:uppercase;
+  margin-bottom:.6rem;
+}
+.sec-title{
+  font-size:1.9rem;font-weight:700;letter-spacing:-.02em;
+  margin-bottom:2.5rem;
+}
+
+/* ── LEVEL CARDS ── */
+.levels-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+}
+.lvl-card{
+  background:var(--surface);padding:2rem;
+  position:relative;overflow:hidden;transition:background .2s;
+}
+.lvl-card:hover{background:var(--surface2);}
+.lvl-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+}
+.lvl-card.beginner::after{background:var(--teal);}
+.lvl-card.intermediate::after{background:var(--purple);}
+.lvl-card.advanced::after{background:var(--pink);}
+.lvl-no{
+  font-family:'Space Mono',monospace;font-size:.6rem;
+  color:var(--muted);letter-spacing:.15em;margin-bottom:1rem;
+}
+.lvl-name{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.lvl-desc{font-size:.82rem;color:var(--muted2);line-height:1.65;margin-bottom:1.2rem;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{
+  font-family:'Space Mono',monospace;font-size:.6rem;
+  padding:3px 9px;border-radius:2px;
+}
+.t-teal{background:rgba(0,229,195,.08);color:var(--teal);border:1px solid rgba(0,229,195,.2);}
+.t-purple{background:rgba(139,111,255,.1);color:var(--purple);border:1px solid rgba(139,111,255,.2);}
+.t-pink{background:rgba(255,95,160,.08);color:var(--pink);border:1px solid rgba(255,95,160,.2);}
+
+/* ── PROJECT CARDS ── */
+.proj-list{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+.proj-card{
+  background:var(--surface);padding:1.6rem 2rem;
+  display:flex;gap:1.5rem;align-items:flex-start;
+  position:relative;transition:background .2s;
+  border-left:3px solid transparent;
+}
+.proj-card:hover{background:var(--surface2);}
+.proj-card.beginner{border-left-color:var(--teal);}
+.proj-card.intermediate{border-left-color:var(--purple);}
+.proj-card.advanced{border-left-color:var(--pink);}
+.proj-main{flex:1;min-width:0;}
+.proj-badge{
+  font-family:'Space Mono',monospace;font-size:.58rem;
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:.45rem;
+}
+.proj-card.beginner .proj-badge{color:var(--teal);}
+.proj-card.intermediate .proj-badge{color:var(--purple);}
+.proj-card.advanced .proj-badge{color:var(--pink);}
+.proj-name{font-size:.98rem;font-weight:700;margin-bottom:.35rem;}
+.proj-desc{font-size:.8rem;color:var(--muted2);line-height:1.6;margin-bottom:.85rem;}
+.proj-feats{
+  display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.85rem;
+}
+.feat{
+  font-family:'Space Mono',monospace;font-size:.58rem;
+  padding:2px 7px;border-radius:2px;
+  background:rgba(255,255,255,.04);color:var(--muted2);
+  border:1px solid var(--border);
+}
+.proj-links{display:flex;flex-wrap:wrap;gap:.5rem;}
+.plink{
+  font-family:'Space Mono',monospace;font-size:.68rem;
+  text-decoration:none;padding:5px 13px;border-radius:2px;
+  display:inline-flex;align-items:center;gap:5px;transition:opacity .2s;
+}
+.plink:hover{opacity:.75;}
+.plink.gh{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border2);}
+.plink.demo{background:rgba(0,229,195,.08);color:var(--teal);border:1px solid rgba(0,229,195,.2);}
+.plink.video{background:rgba(255,95,160,.08);color:var(--pink);border:1px solid rgba(255,95,160,.2);}
+.plink.na{opacity:.28;pointer-events:none;}
+.proj-status{
+  flex-shrink:0;display:flex;flex-direction:column;
+  align-items:flex-end;gap:6px;padding-top:4px;
+}
+.sbadge{
+  font-family:'Space Mono',monospace;font-size:.6rem;
+  padding:4px 10px;border-radius:2px;
+  display:flex;align-items:center;gap:5px;
+}
+.sbadge.done{background:rgba(0,229,195,.1);color:var(--teal);border:1px solid rgba(0,229,195,.2);}
+.sbadge.wip{background:rgba(139,111,255,.1);color:var(--purple);border:1px solid rgba(139,111,255,.2);}
+.sbadge.pending{background:rgba(255,255,255,.05);color:var(--muted2);border:1px solid var(--border);}
+.sdot{
+  width:5px;height:5px;border-radius:50%;
+}
+.sdot.done{background:var(--teal);box-shadow:0 0 5px var(--teal);}
+.sdot.wip{background:var(--purple);animation:blink 1.5s infinite;}
+.sdot.pending{background:var(--muted);}
+
+/* ── SKILLS ── */
+.skills-wrap{display:flex;flex-wrap:wrap;gap:6px;}
+.skill{
+  font-family:'Space Mono',monospace;font-size:.7rem;
+  padding:7px 14px;background:var(--surface);
+  border:1px solid var(--border2);color:var(--muted2);
+  border-radius:2px;letter-spacing:.04em;transition:all .2s;cursor:default;
+}
+.skill:hover{border-color:var(--teal);color:var(--teal);}
+
+/* ── CONTACT ── */
+.contact-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);
+}
+.ccard{
+  background:var(--surface);padding:1.4rem 1.6rem;
+  display:flex;align-items:center;gap:1rem;
+  text-decoration:none;color:var(--text);transition:background .2s;
+}
+.ccard:hover{background:var(--surface2);}
+.cico{
+  width:38px;height:38px;flex-shrink:0;
+  background:rgba(0,229,195,.07);
+  border:1px solid rgba(0,229,195,.15);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.clabel{
+  font-family:'Space Mono',monospace;font-size:.6rem;
+  color:var(--muted);letter-spacing:.1em;text-transform:uppercase;
+}
+.cval{font-size:.83rem;font-weight:600;margin-top:2px;word-break:break-all;}
+
+/* ── NEXE INFO ── */
+.nexe-bar{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:4px;padding:1.5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;
+}
+.nexe-tag{
+  font-family:'Space Mono',monospace;font-size:.65rem;
+  color:var(--muted);letter-spacing:.1em;
+}
+.nexe-name{font-size:1rem;font-weight:700;color:var(--teal);}
+.nexe-links{display:flex;gap:.75rem;flex-wrap:wrap;}
+.nlink{
+  font-family:'Space Mono',monospace;font-size:.65rem;
+  text-decoration:none;color:var(--muted2);
+  border:1px solid var(--border2);padding:4px 10px;
+  border-radius:2px;transition:all .2s;
+}
+.nlink:hover{color:var(--teal);border-color:var(--teal);}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.ft-text{
+  font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);
+}
+.ft-badge{
+  font-family:'Space Mono',monospace;font-size:.6rem;
+  color:var(--teal);border:1px solid rgba(0,229,195,.2);
+  padding:4px 10px;border-radius:2px;
+}
+
+/* ── ANIMATIONS ── */
+.fade{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.fade.show{opacity:1;transform:none;}
+
+@media(max-width:700px){
+  .hero-inner{grid-template-columns:1fr;}
+  .avatar-wrap{display:none;}
+  .nav-links{display:none;}
+  .proj-card{flex-direction:column;}
+  .proj-status{flex-direction:row;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="dot"></span>
+    MN / AI INTERN
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#levels">Levels</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-badge">NEXE-AGENT · 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">AI &amp; Automation Internship — Nexe-Agent</div>
+      <h1>
+        Maryam<br>
+        <span class="outline">Naqeeb</span><br>
+        <span class="purple">AI Intern</span>
+      </h1>
+      <p class="hero-sub">
+        Building real-world AI automation systems — from chatbots and email automation to multi-tool agents and RAG-based knowledge assistants. All 6 tasks completed across 3 levels.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-teal">View All Projects</a>
+        <a href="https://github.com/maryamnaqeeb?tab=repositories" target="_blank" class="btn-ghost">GitHub Profile</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Projects</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Levels</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Live Demos</div>
+        </div>
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">GitHub Repos</div>
+        </div>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar">
+        <div class="avatar-initials">MN</div>
+      </div>
+      <div class="status-chip">
+        <span class="live"></span> All Tasks Done
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEVELS -->
+<div class="sec fade" id="levels">
+  <div class="sec-eye">Internship Structure</div>
+  <div class="sec-title">3 Levels of Complexity</div>
+  <div class="levels-grid">
+    <div class="lvl-card beginner">
+      <div class="lvl-no">LEVEL 01</div>
+      <div class="lvl-name">Beginner</div>
+      <p class="lvl-desc">Foundation skills — building a basic AI chatbot with OpenAI API and automating email workflows using Gmail API.</p>
+      <div class="tags">
+        <span class="tag t-teal">OpenAI API</span>
+        <span class="tag t-teal">Gmail API</span>
+        <span class="tag t-teal">Python</span>
+        <span class="tag t-teal">Streamlit</span>
+      </div>
+    </div>
+    <div class="lvl-card intermediate">
+      <div class="lvl-no">LEVEL 02</div>
+      <div class="lvl-name">Intermediate</div>
+      <p class="lvl-desc">Real-world automation — an AI resume screener with skill extraction and match scoring, plus WhatsApp automation with FAQ bot.</p>
+      <div class="tags">
+        <span class="tag t-purple">NLP</span>
+        <span class="tag t-purple">PDF Parsing</span>
+        <span class="tag t-purple">WhatsApp Web</span>
+        <span class="tag t-purple">Matching AI</span>
+      </div>
+    </div>
+    <div class="lvl-card advanced">
+      <div class="lvl-no">LEVEL 03</div>
+      <div class="lvl-name">Advanced</div>
+      <p class="lvl-desc">Enterprise-grade AI systems — a multi-tool autonomous agent and a RAG-based knowledge assistant with vector search and contextual answers.</p>
+      <div class="tags">
+        <span class="tag t-pink">LangChain</span>
+        <span class="tag t-pink">RAG</span>
+        <span class="tag t-pink">Vector DB</span>
+        <span class="tag t-pink">AI Agent</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="sec fade" id="projects">
+  <div class="sec-eye">Task Submissions</div>
+  <div class="sec-title">All Projects by Level</div>
+
+  <div class="nexe-bar">
+    <div>
+      <div class="nexe-tag">ORGANIZATION</div>
+      <div class="nexe-name">Nexe-Agent · AI-powered Software Solutions</div>
+    </div>
+    <div class="nexe-links">
+      <a href="mailto:nexeagent@gmail.com" class="nlink">nexeagent@gmail.com</a>
+      <a href="tel:03222100121" class="nlink">03222100121</a>
+    </div>
+  </div>
+
+  <div class="proj-list">
+
+    <!-- B1 -->
+    <div class="proj-card beginner fade">
+      <div class="proj-main">
+        <div class="proj-badge">BEGINNER · TASK 01</div>
+        <div class="proj-name">Basic AI Chatbot</div>
+        <p class="proj-desc">A conversational AI chatbot built with Streamlit and OpenAI API. Accepts user input, sends requests to the API, displays responses and handles errors gracefully.</p>
+        <div class="proj-feats">
+          <span class="feat">Accept user input</span>
+          <span class="feat">OpenAI API</span>
+          <span class="feat">Display Response</span>
+          <span class="feat">Error Handling</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/maryamnaqeeb/Internship-Task_chatbot-_Automation-Nexeagent-" target="_blank" class="plink gh">⌥ GitHub</a>
+          <a href="https://dac7abcnersdsqghzousxg.streamlit.app/" target="_blank" class="plink demo">↗ Live Demo</a>
+        </div>
+      </div>
+      <div class="proj-status">
+        <div class="sbadge done"><span class="sdot done"></span>Completed</div>
+      </div>
+    </div>
+
+    <!-- B2 -->
+    <div class="proj-card beginner fade">
+      <div class="proj-main">
+        <div class="proj-badge">BEGINNER · TASK 02</div>
+        <div class="proj-name">Email Automation Script</div>
+        <p class="proj-desc">Python script that sends scheduled emails using Gmail API, automates email workflows, and maintains a log of email history for tracking purposes.</p>
+        <div class="proj-feats">
+          <span class="feat">Scheduled Emails</span>
+          <span class="feat">Gmail API</span>
+          <span class="feat">Log Email History</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/maryamnaqeeb/Internship-Task-email_automation-AI_-_Automation-Nexeagent-" target="_blank" class="plink gh">⌥ GitHub</a>
+          <a href="#" class="plink demo na">↗ Script Only</a>
+        </div>
+      </div>
+      <div class="proj-status">
+        <div class="sbadge done"><span class="sdot done"></span>Completed</div>
+      </div>
+    </div>
+
+    <!-- I1 -->
+    <div class="proj-card intermediate fade">
+      <div class="proj-main">
+        <div class="proj-badge">INTERMEDIATE · TASK 01</div>
+        <div class="proj-name">Resume Screener AI</div>
+        <p class="proj-desc">AI-powered resume screening tool that uploads and parses resumes, extracts skills using NLP, matches against a job description, and outputs a match percentage score.</p>
+        <div class="proj-feats">
+          <span class="feat">Upload Resumes</span>
+          <span class="feat">Skill Extraction</span>
+          <span class="feat">Job Description Match</span>
+          <span class="feat">Match Percentage</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/maryamnaqeeb/Internship-Task-resume-AI_-_Automation-Nexeagent" target="_blank" class="plink gh">⌥ GitHub</a>
+          <a href="https://internship-task-resume-ai-automation-nexeagent-xp7vvfssuqxjvjy.streamlit.app/" target="_blank" class="plink demo">↗ Live Demo</a>
+        </div>
+      </div>
+      <div class="proj-status">
+        <div class="sbadge done"><span class="sdot done"></span>Completed</div>
+      </div>
+    </div>
+
+    <!-- I2 -->
+    <div class="proj-card intermediate fade">
+      <div class="proj-main">
+        <div class="proj-badge">INTERMEDIATE · TASK 02</div>
+        <div class="proj-name">WhatsApp Automation Bot</div>
+        <p class="proj-desc">Automated WhatsApp bot featuring an auto-reply system, FAQ-based response handling using keyword matching, and conversation logging for review.</p>
+        <div class="proj-feats">
+          <span class="feat">Auto-Reply System</span>
+          <span class="feat">FAQ Bot</span>
+          <span class="feat">Log Conversations</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/maryamnaqeeb/Internship-Task-whatsapp-automation-AI_-_Automation-Nexeagent-" target="_blank" class="plink gh">⌥ GitHub</a>
+          <a href="#" class="plink demo na">↗ Local Only</a>
+        </div>
+      </div>
+      <div class="proj-status">
+        <div class="sbadge done"><span class="sdot done"></span>Completed</div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <div class="proj-card advanced fade">
+      <div class="proj-main">
+        <div class="proj-badge">ADVANCED · TASK 01</div>
+        <div class="proj-name">Multi-Tool AI Agent</div>
+        <p class="proj-desc">Autonomous AI agent powered by LangChain that can search the web, save notes, send emails, and use multiple function tools to complete complex multi-step tasks without human intervention.</p>
+        <div class="proj-feats">
+          <span class="feat">Web Search</span>
+          <span class="feat">Save Notes</span>
+          <span class="feat">Send Email</span>
+          <span class="feat">Function Tools</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/maryamnaqeeb/Internship-Task_Multi-Tool-AI-Agent-_Automation-Nexeagent-" target="_blank" class="plink gh">⌥ GitHub</a>
+          <a href="#" class="plink demo na">↗ No Deploy</a>
+        </div>
+      </div>
+      <div class="proj-status">
+        <div class="sbadge done"><span class="sdot done"></span>Completed</div>
+      </div>
+    </div>
+
+    <!-- A2 -->
+    <div class="proj-card advanced fade">
+      <div class="proj-main">
+        <div class="proj-badge">ADVANCED · TASK 02</div>
+        <div class="proj-name">RAG-Based Knowledge Assistant</div>
+        <p class="proj-desc">Retrieval-Augmented Generation system that ingests uploaded company documents, stores vector embeddings, and answers contextual queries from a custom knowledge base using semantic search.</p>
+        <div class="proj-feats">
+          <span class="feat">Upload Docs</span>
+          <span class="feat">Store Embeddings</span>
+          <span class="feat">Query System</span>
+          <span class="feat">Contextual Answers</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/maryamnaqeeb/Internship-Task_rag_assistant-Nexeagent-" target="_blank" class="plink gh">⌥ GitHub</a>
+          <a href="https://9dgh6c9pnmuurxaw8or6wb.streamlit.app/" target="_blank" class="plink demo">↗ Live Demo</a>
+        </div>
+      </div>
+      <div class="proj-status">
+        <div class="sbadge done"><span class="sdot done"></span>Completed</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="sec fade" id="skills">
+  <div class="sec-eye">Tech Stack</div>
+  <div class="sec-title">Core Technologies Used</div>
+  <div class="skills-wrap">
+    <div class="skill">Python</div>
+    <div class="skill">Streamlit</div>
+    <div class="skill">OpenAI API</div>
+    <div class="skill">LangChain</div>
+    <div class="skill">RAG</div>
+    <div class="skill">Vector DB</div>
+    <div class="skill">FAISS</div>
+    <div class="skill">Gmail API</div>
+    <div class="skill">WhatsApp Web</div>
+    <div class="skill">PDF Parsing</div>
+    <div class="skill">NLP</div>
+    <div class="skill">Function Calling</div>
+    <div class="skill">AI Agents</div>
+    <div class="skill">Embeddings</div>
+    <div class="skill">Git / GitHub</div>
+    <div class="skill">Vercel</div>
+    <div class="skill">HTML / CSS</div>
+    <div class="skill">Automation</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec fade" id="contact">
+  <div class="sec-eye">Verification & Submission</div>
+  <div class="sec-title">Contact Details</div>
+  <div class="contact-grid">
+    <a href="tel:+923144458399" class="ccard">
+      <div class="cico">📞</div>
+      <div>
+        <div class="clabel">Phone</div>
+        <div class="cval">+92 314 4458399</div>
+      </div>
+    </a>
+    <a href="mailto:maryamnaqeeb36@gmail.com" class="ccard">
+      <div class="cico">✉️</div>
+      <div>
+        <div class="clabel">Email</div>
+        <div class="cval">maryamnaqeeb36@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://github.com/maryamnaqeeb?tab=repositories" target="_blank" class="ccard">
+      <div class="cico">⌥</div>
+      <div>
+        <div class="clabel">GitHub</div>
+        <div class="cval">github.com/maryamnaqeeb</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/maryam-naqeeb-a50aa6279/" target="_blank" class="ccard">
+      <div class="cico" style="font-family:monospace;font-size:.75rem;font-weight:700;color:var(--teal);">in</div>
+      <div>
+        <div class="clabel">LinkedIn</div>
+        <div class="cval">Maryam Naqeeb</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-text">© 2026 Maryam Naqeeb · Nexe-Agent Internship Submission</div>
+  <div class="ft-badge">AI &amp; AUTOMATION · ALL TASKS COMPLETE ✓</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:0.08});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
